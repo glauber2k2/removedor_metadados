@@ -15,8 +15,8 @@ const courier = Courier_Prime({
 });
 
 export const metadata: Metadata = {
-  title: "Purificador de Mídias | Igreja",
-  description: "Limpe os rastros de IA e metadados de imagens antes de postar nas redes sociais. Feito por @idemidianita.",
+  title: "Limpador de Mídias | @idemidianita",
+  description: "Limpe os rastros de IA e metadados de imagens antes de postar nas redes sociais.",
 };
 
 export default function RootLayout({
