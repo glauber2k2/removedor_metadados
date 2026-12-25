@@ -1,23 +1,27 @@
-import type { Metadata } from "next";
-import { Playfair_Display, Courier_Prime } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Martian_Mono } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-serif",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "900"],
+  axes: ["wdth"],
 });
 
-const courier = Courier_Prime({
-  variable: "--font-mono",
+const martian = Martian_Mono({
+  variable: "--font-martian",
   subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Limpador de Mídias | @idemidianita",
-  description: "Limpe os rastros de IA e metadados de imagens antes de postar nas redes sociais.",
+  title: "Semselo | Tire o selo de IA antes de postar",
+  description:
+    "Remova metadados e etiquetas de IA de imagens e vídeos direto no navegador, sem perder qualidade e sem enviar o arquivo.",
+  authors: [{ name: "devglauber", url: "https://glaubermonteiro.vercel.app/" }],
+  creator: "devglauber",
 };
+
+export const viewport: Viewport = { themeColor: "#1740ff" };
 
 export default function RootLayout({
   children,
@@ -25,11 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${playfair.variable} ${courier.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-serif">{children}</body>
+    <html lang="pt-BR" className={`${archivo.variable} ${martian.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
